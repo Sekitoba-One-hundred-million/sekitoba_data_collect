@@ -41,8 +41,7 @@ def data_get( driver, url ):
 
             if len( class_name ) == 2 and class_name[0] == "Odds" and class_name[1] == "Popular":
                 try:
-                    odds_text = lib.text_replace( td.text )
-                    odds = float( odds_text )
+                    odds = float( lib.text_replace( td.text ).replace( ",", "" ) )
                 except:
                     before_num = -1
                     continue
@@ -73,7 +72,7 @@ def main():
     for race_id in race_id_list:
         year = race_id[0:4]
 
-        if year in lib.simu_years and ( not race_id in result or len( result[race_id] ) == 0 ):
+        if year in lib.simu_years and not race_id in result:
             use_race_id_list.append( race_id )
 
     driver = lib.driver_start()
